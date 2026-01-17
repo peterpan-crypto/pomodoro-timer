@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Thiết lập cơ bản: charset + responsive -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- Tiêu đề tab + liên kết CSS -->
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+  <!-- Khung bao toàn app-->
+  <div class="app">
+
+    <!-- HEADER: Logo/tên app + nút mở modal cài đặt -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⏱️</div>
+        <div>
+          <h1>Pomodoro Timer</h1>
+          <p class="subtitle">Tập trung sâu — nghỉ đúng lúc</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="openSettingsBtn" class="btn btn-ghost" type="button" aria-haspopup="dialog">
+          ⚙️ Cài đặt
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN: bố cục 2 cột (Timer Card + Stats Card) -->
+    <main class="grid">
+
+      <!-- TIMER CARD: chọn chế độ + đồng hồ + điều khiển -->
+      <section class="card timer-card">
+
+        <div class="mode-tabs" role="tablist" aria-label="Chế độ Pomodoro">
+          <button class="tab is-active" data-mode="focus" role="tab" aria-selected="true">Tập trung</button>
+          <button class="tab" data-mode="short" role="tab" aria-selected="false">Nghỉ ngắn</button>
+          <button class="tab" data-mode="long" role="tab" aria-selected="false">Nghỉ dài</button>
+        </div>
+
+        <div class="timer-wrap">
+          <div class="timer">
+            <div id="modeLabel" class="mode-label">TẬP TRUNG</div>
+            <div id="timeDisplay" class="time" aria-live="polite">25:00</div>
+
+            <div class="progress">
+              <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+            </div>
+
+            <div class="controls">
+              <button id="startBtn" class="btn btn-primary" type="button">▶ Bắt đầu</button>
+              <button id="pauseBtn" class="btn btn-secondary" type="button" disabled>⏸ Tạm dừng</button>
+              <button id="skipBtn" class="btn btn-secondary" type="button">⏭ Bỏ qua</button>
+              <button id="resetBtn" class="btn btn-ghost" type="button">↺ Đặt lại</button>
+            </div>
+
+            <div class="meta">
+              <div class="meta-item">
+                <span class="meta-k">Phiên focus đã hoàn thành:</span>
+                <span id="cycleCount" class="meta-v">0</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-k">Streak ngày liên tiếp:</span>
+                <span id="streakCount" class="meta-v">0</span>
+              </div>
+            </div>
+
+            <div class="toggles">
+              <label class="toggle">
+                <input id="autoStartBreaks" type="checkbox"/>
+                <span>Tự chạy phiên nghỉ</span>
+              </label>
+
+              <label class="toggle">
+                <input id="autoStartPomodoros" type="checkbox"/>
+                <span>Tự chạy phiên tập trung</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS CARD: thống kê hôm nay + lịch sử phiên -->
+      <section class="card stats-card">
+        <h2>Thống kê hôm nay</h2>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value" id="sessionsToday">0</div>
+            <div class="stat-label">Phiên tập trung</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-value" id="focusMinutesToday">0</div>
+            <div class="stat-label">Phút tập trung</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-value" id="totalSessionsAllTime">0</div>
+            <div class="stat-label">Tổng phiên (mọi thời gian)</div>
+          </div>
+        </div>
+
+        <div class="history">
+          <div class="history-head">
+            <h3>Lịch sử phiên hôm nay</h3>
+
+            <button id="clearHistoryBtn" class="btn btn-ghost" type="button">🗑 Xóa lịch sử hôm nay</button>
+          </div>
+
+          <ul id="historyList" class="history-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER: thông tin nhỏ cuối trang -->
+    <footer class="footer">
+      <small>Project 1 — Pomodoro Web App</small>
+    </footer>
+  </div>
+
+  <!-- MODAL CÀI ĐẶT: backdrop + modal -->
+  <div id="settingsBackdrop" class="backdrop is-hidden" role="presentation"></div>
+
+  <section id="settingsModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">Cài đặt</h2>
+
+      <button id="closeSettingsBtn" class="btn btn-ghost" type="button" aria-label="Đóng">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-grid">
+        <label class="field">
+          <span>Thời gian tập trung (phút)</span>
+          <input id="focusInput" type="number" min="1" max="180" step="1" value="25"/>
+        </label>
+
+        <label class="field">
+          <span>Nghỉ ngắn (phút)</span>
+          <input id="shortInput" type="number" min="1" max="60" step="1" value="5"/>
+        </label>
+
+        <label class="field">
+          <span>Nghỉ dài (phút)</span>
+          <input id="longInput" type="number" min="1" max="120" step="1" value="15"/>
+        </label>
+
+        <label class="field">
+          <span>Số phiên focus trước khi nghỉ dài</span>
+          <input id="longEveryInput" type="number" min="2" max="12" step="1" value="4"/>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <label class="toggle big">
+        <input id="soundEnabled" type="checkbox" checked />
+        <span>Bật âm báo khi hết giờ</span>
+      </label>
+
+      <p class="hint">
+        Tip: Nếu trình duyệt chặn âm thanh, hãy bấm “Bắt đầu” một lần để kích hoạt quyền phát audio.
+      </p>
+    </div>
+
+    <div class="modal-foot">
+      <button id="resetDefaultsBtn" class="btn btn-ghost" type="button">↺ Mặc định</button>
+
+      <!-- Lưu cấu hình -->
+      <button id="saveSettingsBtn" class="btn btn-primary" type="button">💾 Lưu</button>
+    </div>
+  </section>
+
+  <!-- TOAST: hộp thông báo nhỏ; JS set text + hiện/ẩn để báo trạng thái -->
+  <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Kết nối JS -->
+  <script src="script.js"></script>
+</body>
+</html>

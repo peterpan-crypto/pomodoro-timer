@@ -1,0 +1,597 @@
+:root{
+  /* 
+     BIẾN MÀU / STYLE DÙNG CHUNG
+     - Dùng biến giúp đồng bộ theme
+      */
+  --bg: #0b1220;
+  --panel: rgba(255,255,255,0.06);
+  --panel-2: rgba(255,255,255,0.08);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.62);
+  --border: rgba(255,255,255,0.10);
+  --shadow: 0 18px 50px rgba(0,0,0,0.35);
+  --primary: #7c5cff;
+  --primary-2: #5bdbff;
+  --danger: #ff5c7a;
+  /* Bo góc */
+  --radius: 18px;
+  --radius2: 24px;
+
+  /* Font: mono cho đồng hồ, sans cho text UI */
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* 
+   RESET NHẸ + THIẾT LẬP CHUNG
+   */
+*{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+}
+
+body{
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 20% 10%, rgba(124,92,255,0.28), transparent 60%),
+    radial-gradient(900px 500px at 85% 30%, rgba(91,219,255,0.22), transparent 55%),
+    radial-gradient(900px 500px at 55% 95%, rgba(255,92,122,0.10), transparent 60%),
+    var(--bg);
+}
+
+/* 
+   Khung app
+    */
+.app{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+/* 
+   Header
+    */
+.header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 16px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* Cụm logo + tiêu đề */
+.brand{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* emoji */
+.logo{
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(124,92,255,0.35), rgba(91,219,255,0.25));
+  border: 1px solid var(--border);
+}
+
+/* Tiêu đề ứng dụng */
+h1{
+  font-size: 18px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* Dòng mô tả nhỏ dưới tiêu đề */
+.subtitle{
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 
+   LAYOUT CHÍNH: 2 CỘT (timer + stats)
+  */
+.grid{
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr; /* Timer rộng hơn Stats một chút */
+  gap: 18px;
+}
+
+/* 
+   CARD DÙNG CHUNG (khung bo góc)
+    */
+.card{
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--radius2);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.timer-card{ padding: 14px; }
+
+/* 
+   TAB CHỌN CHẾ ĐỘ (focus/short/long)
+   */
+.mode-tabs{
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+}
+
+.tab{
+  flex: 1;
+  padding: 10px 10px;
+
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+
+  color: var(--muted);
+  cursor: pointer;
+  transition: 140ms ease;
+  font-weight: 650;
+
+
+}
+
+.tab:hover{
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+}
+
+.tab.is-active{
+  color: var(--text);
+  border-color: rgba(124,92,255,0.55);
+  background: linear-gradient(135deg, rgba(124,92,255,0.18), rgba(91,219,255,0.10));
+}
+
+/* 
+   KHU VỰC ĐỒNG HỒ + THANH TIẾN TRÌNH
+    */
+.timer-wrap{
+  padding: 14px 10px 10px;
+}
+
+.timer{
+  padding: 18px 12px 10px;
+  border-radius: var(--radius2);
+
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+}
+
+/* Nhãn chế độ (TẬP TRUNG / NGHỈ...) */
+.mode-label{
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.16em; 
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* Đồng hồ chính */
+.time{
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 6px 0 14px;
+
+
+}
+
+/* Thanh nền progress */
+.progress{
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden; /* để progress-bar không tràn bo góc */
+  border: 1px solid var(--border);
+}
+
+/* Thanh chạy progress */
+.progress-bar{
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(124,92,255,1), rgba(91,219,255,1));
+  transition: width 200ms ease;
+
+
+}
+
+/* 
+   NHÓM NÚT ĐIỀU KHIỂN
+    */
+.controls{
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap; 
+  justify-content: center;
+}
+
+/* Style nút dùng chung */
+.btn{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 140ms ease;
+  font-weight: 700;
+}
+
+.btn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.08);
+}
+.btn:active{ transform: translateY(0px); }
+.btn[disabled]{
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Nút chính (Start / Save) */
+.btn-primary{
+  border-color: rgba(124,92,255,0.55);
+  background: linear-gradient(135deg, rgba(124,92,255,0.28), rgba(91,219,255,0.14));
+}
+
+/* Nút phụ (Pause/Skip) */
+.btn-secondary{
+  background: rgba(255,255,255,0.05);
+}
+
+/* Nút “ghost”: trong suốt (Reset/Close...) */
+.btn-ghost{
+  background: transparent;
+}
+
+/* 
+   số phiên / streak
+   */
+.meta{
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+.meta-item{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+}
+
+.meta-k{
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.meta-v{
+  font-weight: 800;
+}
+
+/* 
+   TOGGLES (checkbox)
+    */
+.toggles{
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.toggle{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Kích thước checkbox */
+.toggle input{
+  width: 18px;
+  height: 18px;
+}
+
+/* 
+   STATS CARD
+    */
+.stats-card h2{
+  margin: 4px 0 14px;
+  font-size: 18px;
+}
+.stats{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat{
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+}
+
+/* Số to */
+.stat-value{
+  font-size: 28px;
+  font-weight: 900;
+  font-family: var(--mono);
+}
+
+/* Nhãn nhỏ */
+.stat-label{
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 
+   LỊCH SỬ HÔM NAY
+    */
+.history{
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.history-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.history h3{
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Danh sách lịch sử */
+.history-list{
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+
+  display: grid;
+  gap: 8px;
+}
+
+/* Item lịch sử (mỗi phiên) */
+.history-item{
+  padding: 10px 12px;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Badge hiển thị loại phiên */
+.badge{
+  font-size: 12px;
+  font-weight: 800;
+
+  padding: 6px 10px;
+  border-radius: 999px;
+
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+}
+
+.badge.focus{ border-color: rgba(124,92,255,0.55); }
+.badge.short{ border-color: rgba(91,219,255,0.55); }
+.badge.long{ border-color: rgba(255,92,122,0.35); }
+
+/* 
+   FOOTER
+    */
+.footer{
+  margin-top: 18px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* 
+   MODAL: backdrop + hộp modal
+    */
+.backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px); 
+
+  z-index: 50;
+}
+
+.modal{
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  width: min(560px, calc(100vw - 28px)); 
+  border-radius: var(--radius2);
+  border: 1px solid var(--border);
+
+  background: rgba(15, 22, 38, 0.92);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+
+  z-index: 60;
+}
+
+.modal-head{
+  padding: 14px 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.modal-head h2{
+  margin: 0;
+  font-size: 16px;
+}
+
+.modal-body{
+  padding: 14px;
+}
+
+.modal-foot{
+  padding: 12px 14px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.form-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field{
+  display: grid;
+  gap: 6px;
+}
+
+.field span{
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field input{
+  padding: 10px 12px;
+  border-radius: 14px;
+
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+
+  outline: none;
+}
+.field input:focus{
+  border-color: rgba(124,92,255,0.55);
+}
+.divider{
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 14px 0;
+}
+.toggle.big{ padding: 12px; }
+.hint{
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* 
+   TOAST THÔNG BÁO
+    */
+.toast{
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+
+  background: rgba(15, 22, 38, 0.92);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.45);
+
+  z-index: 80;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  max-width: min(720px, calc(100vw - 28px));
+  animation: slideIn 180ms ease;
+}
+
+.toast .dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 6px rgba(124,92,255,0.15);
+}
+.is-hidden{ display: none !important; }
+.pulse{
+  animation: pulse 900ms ease-in-out infinite;
+}
+
+/* 
+   ANIMATION
+    */
+@keyframes slideIn{
+  from{ opacity: 0; transform: translateX(-50%) translateY(14px); }
+  to{ opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes pulse{
+  0%{ filter: brightness(1); }
+  50%{ filter: brightness(1.25); }
+  100%{ filter: brightness(1); }
+}
+
+/* 
+   RESPONSIVE
+    */
+@media (max-width: 900px){
+  .grid{ grid-template-columns: 1fr; }
+  .stats{ grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 520px){
+  .time{ font-size: 54px; }
+  .stats{ grid-template-columns: 1fr; }
+  .form-grid{ grid-template-columns: 1fr; }
+}
